@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your monthly SIP returns, loan EMIs, retirement corpus requirements, and recommended insurance cover using our free planning tools.">
+  <title>Financial Calculators — TNR SECURE SERVICES</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styled Results Card */
+    .calculator-results-card {
+      background: linear-gradient(145deg, #040d1a 0%, #0a192f 50%, #162a45 100%);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      color: var(--white);
+      margin-top: 2rem;
+      box-shadow: 0 16px 40px -6px rgba(10, 25, 47, 0.3), 0 0 24px rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+    
+    .calculator-results-card h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    
+    .calculator-results-card .main-result {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    
+    .calculator-results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 1.5rem;
+    }
+    
+    .calculator-result-item {
+      text-align: center;
+    }
+    
+    .calculator-result-item .label {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .calculator-result-item .val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .calc-panel {
+      display: none;
+    }
+
+    .calc-panel.active {
+      display: block;
+    }
+    
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .slider-val-box {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(26, 46, 74, 0.05);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .explanation-text {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      margin-top: 1rem;
+      text-align: center;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .calculator-results-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .calculator-results-card .main-result {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. PAGE HERO ========== -->
+  <section class="page-hero" id="calc-hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <nav class="breadcrumb fade-in" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Calculators</span>
+      </nav>
+      <h1 class="fade-up">Financial Calculators</h1>
+      <p class="fade-up">Use our interactive planning models to estimate wealth growth, calculate monthly EMI obligations, measure inflation retirement goals, and determine standard insurance covers.</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. CALCULATORS WRAPPER ========== -->
+  <section class="section section-dark" id="calculators-section">
+    <div class="container">
+      <div class="calc-container fade-up" style="max-width: 800px;">
+        
+        <!-- Tabs Selector -->
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-target="sip" id="tab-sip">SIP Calculator</button>
+          <button class="calc-tab" data-target="emi" id="tab-emi">EMI Calculator</button>
+          <button class="calc-tab" data-target="retirement" id="tab-retirement">Retirement Calculator</button>
+          <button class="calc-tab" data-target="insurance" id="tab-insurance">Insurance Calculator</button>
+        </div>
+
+        <!-- ==================== TAB 1: SIP CALCULATOR ==================== -->
+        <div class="calc-panel active" id="panel-sip">
+          <form id="form-sip" onsubmit="event.preventDefault();">
+            <!-- Monthly Investment Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="sip-input-amount">Monthly Investment (₹)</label>
+                <span class="slider-val-box" id="val-sip-amount">₹5,000</span>
+              </div>
+              <input type="range" id="sip-input-amount" min="500" max="100000" step="500" value="5000">
+              <div class="range-labels">
+                <span>₹500</span>
+                <span>₹1,00,000</span>
+              </div>
+            </div>
+            <!-- Annual Return Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="sip-input-rate">Expected Annual Return (%)</label>
+                <span class="slider-val-box" id="val-sip-rate">12%</span>
+              </div>
+              <input type="range" id="sip-input-rate" min="1" max="25" step="0.5" value="12">
+              <div class="range-labels">
+                <span>1%</span>
+                <span>25%</span>
+              </div>
+            </div>
+            <!-- Tenure Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="sip-input-years">Investment Period (Years)</label>
+                <span class="slider-val-box" id="val-sip-years">10 Years</span>
+              </div>
+              <input type="range" id="sip-input-years" min="1" max="30" step="1" value="10">
+              <div class="range-labels">
+                <span>1 Year</span>
+                <span>30 Years</span>
+              </div>
+            </div>
+          </form>
+          <!-- Output Card -->
+          <div class="calculator-results-card">
+            <h3>Estimated Maturity Value</h3>
+            <div class="main-result" id="sip-out-maturity">₹11,61,695</div>
+            <div class="calculator-results-grid">
+              <div class="calculator-result-item">
+                <div class="label">Invested Amount</div>
+                <div class="val" id="sip-out-invested">₹6,00,000</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Est. Returns</div>
+                <div class="val" id="sip-out-returns">₹5,61,695</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Wealth Multiplier</div>
+                <div class="val" id="sip-out-multiplier">1.9x</div>
+              </div>
+            </div>
+          </div>
+          <!-- WhatsApp CTA -->
+          <button type="button" onclick="sipToWA()" class="btn btn-primary calc-wa-cta" id="btn-sip-wa" style="width:100%;justify-content:center;margin-top:1rem;background:#25d366;color:#fff;">Discuss this SIP plan on WhatsApp</button>
+        </div>
+
+        <!-- ==================== TAB 2: EMI CALCULATOR ==================== -->
+        <div class="calc-panel" id="panel-emi">
+          <form id="form-emi" onsubmit="event.preventDefault();">
+            <!-- Loan Amount Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="emi-input-amount">Loan Amount (₹)</label>
+                <span class="slider-val-box" id="val-emi-amount">₹10,00,000</span>
+              </div>
+              <input type="range" id="emi-input-amount" min="100000" max="50000000" step="50000" value="1000000">
+              <div class="range-labels">
+                <span>₹1 Lakh</span>
+                <span>₹5 Crores</span>
+              </div>
+            </div>
+            <!-- Annual Rate Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="emi-input-rate">Annual Interest Rate (%)</label>
+                <span class="slider-val-box" id="val-emi-rate">8.5%</span>
+              </div>
+              <input type="range" id="emi-input-rate" min="5" max="20" step="0.1" value="8.5">
+              <div class="range-labels">
+                <span>5%</span>
+                <span>20%</span>
+              </div>
+            </div>
+            <!-- Loan Tenure Months Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="emi-input-months">Loan Tenure (Months)</label>
+                <span class="slider-val-box" id="val-emi-months">240 Months</span>
+              </div>
+              <input type="range" id="emi-input-months" min="12" max="360" step="12" value="240">
+              <div class="range-labels">
+                <span>12 Months (1 Yr)</span>
+                <span>360 Months (30 Yrs)</span>
+              </div>
+            </div>
+          </form>
+          <!-- Output Card -->
+          <div class="calculator-results-card">
+            <h3>Monthly EMI Payment</h3>
+            <div class="main-result" id="emi-out-monthly">₹8,678</div>
+            <div class="calculator-results-grid">
+              <div class="calculator-result-item">
+                <div class="label">Principal Amount</div>
+                <div class="val" id="emi-out-principal">₹10,00,000</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Total Interest Payable</div>
+                <div class="val" id="emi-out-interest">₹10,82,828</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Total Amount Paid</div>
+                <div class="val" id="emi-out-total">₹20,82,828</div>
+              </div>
+            </div>
+          </div>
+          <!-- WhatsApp CTA -->
+          <button type="button" onclick="emiToWA()" class="btn btn-primary calc-wa-cta" id="btn-emi-wa" style="width:100%;justify-content:center;margin-top:1rem;background:#25d366;color:#fff;">Discuss this EMI plan on WhatsApp</button>
+        </div>
+
+        <!-- ==================== TAB 3: RETIREMENT CALCULATOR ==================== -->
+        <div class="calc-panel" id="panel-retirement">
+          <form id="form-retirement" onsubmit="event.preventDefault();">
+            <!-- Age Selectors -->
+            <div class="form-row">
+              <div class="form-group">
+                <div class="slider-header">
+                  <label for="ret-input-currage">Current Age</label>
+                  <span class="slider-val-box" id="val-ret-currage">30 Yrs</span>
+                </div>
+                <input type="range" id="ret-input-currage" min="18" max="60" step="1" value="30">
+                <div class="range-labels">
+                  <span>18 Yrs</span>
+                  <span>60 Yrs</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="slider-header">
+                  <label for="ret-input-retage">Retirement Age</label>
+                  <span class="slider-val-box" id="val-ret-retage">60 Yrs</span>
+                </div>
+                <input type="range" id="ret-input-retage" min="50" max="75" step="1" value="60">
+                <div class="range-labels">
+                  <span>50 Yrs</span>
+                  <span>75 Yrs</span>
+                </div>
+              </div>
+            </div>
+            <!-- Expenses Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="ret-input-expenses">Monthly Expenses Today (₹)</label>
+                <span class="slider-val-box" id="val-ret-expenses">₹40,000</span>
+              </div>
+              <input type="range" id="ret-input-expenses" min="10000" max="300000" step="2000" value="40000">
+              <div class="range-labels">
+                <span>₹10,000</span>
+                <span>₹3,00,000</span>
+              </div>
+            </div>
+            <!-- Inflation Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="ret-input-inflation">Expected Inflation (%)</label>
+                <span class="slider-val-box" id="val-ret-inflation">6%</span>
+              </div>
+              <input type="range" id="ret-input-inflation" min="4" max="12" step="0.5" value="6">
+              <div class="range-labels">
+                <span>4%</span>
+                <span>12%</span>
+              </div>
+            </div>
+          </form>
+          <!-- Output Card -->
+          <div class="calculator-results-card">
+            <h3>Retirement Corpus Required</h3>
+            <div class="main-result" id="ret-out-corpus">₹5.36 Crores</div>
+            <div class="calculator-results-grid">
+              <div class="calculator-result-item">
+                <div class="label">Monthly Exp at Retirement</div>
+                <div class="val" id="ret-out-future-expenses">₹2,29,740</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Suggested Equity SIP</div>
+                <div class="val" id="ret-out-sip">₹16,620 / mo</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Years left to Invest</div>
+                <div class="val" id="ret-out-years-left">30 Years</div>
+              </div>
+            </div>
+            <div class="explanation-text">
+              * Calculations assume a post-retirement life expectancy of 85 years, earning 8% return in retirement, and 12% equity SIP compounding return prior to retirement.
+            </div>
+          </div>
+          <!-- WhatsApp CTA -->
+          <button type="button" onclick="retToWA()" class="btn btn-primary calc-wa-cta" id="btn-ret-wa" style="width:100%;justify-content:center;margin-top:1rem;background:#25d366;color:#fff;">Plan my retirement on WhatsApp</button>
+        </div>
+
+        <!-- ==================== TAB 4: INSURANCE CALCULATOR ==================== -->
+        <div class="calc-panel" id="panel-insurance">
+          <form id="form-insurance" onsubmit="event.preventDefault();">
+            <!-- Annual Income Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="ins-input-income">Annual Income (₹)</label>
+                <span class="slider-val-box" id="val-ins-income">₹8,00,000</span>
+              </div>
+              <input type="range" id="ins-input-income" min="200000" max="10000000" step="50000" value="800000">
+              <div class="range-labels">
+                <span>₹2 Lakhs</span>
+                <span>₹1 Crore</span>
+              </div>
+            </div>
+            <!-- Dependents / Retirement Row -->
+            <div class="form-row">
+              <div class="form-group">
+                <div class="slider-header">
+                  <label for="ins-input-dependents">Number of Dependents</label>
+                  <span class="slider-val-box" id="val-ins-dependents">2</span>
+                </div>
+                <input type="range" id="ins-input-dependents" min="0" max="8" step="1" value="2">
+                <div class="range-labels">
+                  <span>0 (Self Only)</span>
+                  <span>8 Dependents</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="slider-header">
+                  <label for="ins-input-years">Years to Retirement</label>
+                  <span class="slider-val-box" id="val-ins-years">25 Yrs</span>
+                </div>
+                <input type="range" id="ins-input-years" min="5" max="45" step="1" value="25">
+                <div class="range-labels">
+                  <span>5 Yrs</span>
+                  <span>45 Yrs</span>
+                </div>
+              </div>
+            </div>
+            <!-- Outstanding Loans Slider -->
+            <div class="form-group">
+              <div class="slider-header">
+                <label for="ins-input-loans">Outstanding Loans / Liabilities (₹)</label>
+                <span class="slider-val-box" id="val-ins-loans">₹15,00,000</span>
+              </div>
+              <input type="range" id="ins-input-loans" min="0" max="20000000" step="50000" value="1500000">
+              <div class="range-labels">
+                <span>₹0 (Debt Free)</span>
+                <span>₹2 Crores</span>
+              </div>
+            </div>
+          </form>
+          <!-- Output Card -->
+          <div class="calculator-results-card">
+            <h3>Recommended Term Coverage</h3>
+            <div class="main-result" id="ins-out-cover">₹1.55 Crores</div>
+            <div class="calculator-results-grid">
+              <div class="calculator-result-item">
+                <div class="label">HLV Income Replacement</div>
+                <div class="val" id="ins-out-hlv">₹1.40 Crores</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Debt Settlement</div>
+                <div class="val" id="ins-out-debt">₹15.00 Lakhs</div>
+              </div>
+              <div class="calculator-result-item">
+                <div class="label">Dependents Multiplier</div>
+                <div class="val" id="ins-out-dep-factor">1.2x</div>
+              </div>
+            </div>
+            <div class="explanation-text" id="ins-out-description">
+              Based on the Human Life Value (HLV) method, your cover replaces lost earnings for 25 years. This includes ₹1,40,00,000 of income replacement plus ₹15,00,000 for clearing outstanding loans.
+            </div>
+          </div>
+          <!-- WhatsApp CTA -->
+          <button type="button" onclick="insToWA()" class="btn btn-primary calc-wa-cta" id="btn-ins-wa" style="width:100%;justify-content:center;margin-top:1rem;background:#25d366;color:#fff;">Get a term quote on WhatsApp</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- nav.js injects navbar, footer, WhatsApp FAB -->
+  <script src="leads.js"></script>
+  <script src="nav.js"></script>
+
+  <!-- Real-time JS Calculator Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Formatting Utilities ---------- */
+      function formatINR(num) {
+        num = Math.round(num);
+        if (num < 100000) {
+          return '₹' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        // Lakh and Crore system
+        var str = num.toString();
+        var last3 = str.substring(str.length - 3);
+        var remaining = str.substring(0, str.length - 3);
+        remaining = remaining.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+        return '₹' + remaining + ',' + last3;
+      }
+
+      function formatTextCorpus(num) {
+        num = Math.round(num);
+        if (num >= 10000000) {
+          return '₹' + (num / 10000000).toFixed(2) + ' Crores';
+        } else if (num >= 100000) {
+          return '₹' + (num / 100000).toFixed(2) + ' Lakhs';
+        } else {
+          return formatINR(num);
+        }
+      }
+
+      /* ---------- Tabs Toggle ---------- */
+      const tabs = document.querySelectorAll('.calc-tab');
+      const panels = document.querySelectorAll('.calc-panel');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-target');
+          tabs.forEach(t => t.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+          
+          tab.classList.add('active');
+          document.getElementById('panel-' + target).classList.add('active');
+          
+          // Recalculate active panel
+          if (target === 'sip') calculateSIP();
+          if (target === 'emi') calculateEMI();
+          if (target === 'retirement') calculateRetirement();
+          if (target === 'insurance') calculateInsurance();
+        });
+      });
+
+      /* ==================== 1. SIP CALCULATOR ==================== */
+      const sipAmount = document.getElementById('sip-input-amount');
+      const sipRate = document.getElementById('sip-input-rate');
+      const sipYears = document.getElementById('sip-input-years');
+      
+      const valSipAmount = document.getElementById('val-sip-amount');
+      const valSipRate = document.getElementById('val-sip-rate');
+      const valSipYears = document.getElementById('val-sip-years');
+
+      function calculateSIP() {
+        const amt = parseFloat(sipAmount.value);
+        const rate = parseFloat(sipRate.value);
+        const yrs = parseInt(sipYears.value);
+
+        valSipAmount.textContent = formatINR(amt);
+        valSipRate.textContent = rate + '%';
+        valSipYears.textContent = yrs + (yrs === 1 ? ' Year' : ' Years');
+
+        const r = rate / 12 / 100;
+        const n = yrs * 12;
+        const invested = amt * n;
+        
+        let maturity = 0;
+        if (r > 0) {
+          maturity = amt * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+        } else {
+          maturity = invested;
+        }
+        
+        const returns = maturity - invested;
+        const multiplier = invested > 0 ? (maturity / invested).toFixed(1) : 0;
+
+        document.getElementById('sip-out-maturity').textContent = formatINR(maturity);
+        document.getElementById('sip-out-invested').textContent = formatINR(invested);
+        document.getElementById('sip-out-returns').textContent = formatINR(returns);
+        document.getElementById('sip-out-multiplier').textContent = multiplier + 'x';
+      }
+
+      sipAmount.addEventListener('input', calculateSIP);
+      sipRate.addEventListener('input', calculateSIP);
+      sipYears.addEventListener('input', calculateSIP);
+
+      /* ==================== 2. EMI CALCULATOR ==================== */
+      const emiAmount = document.getElementById('emi-input-amount');
+      const emiRate = document.getElementById('emi-input-rate');
+      const emiMonths = document.getElementById('emi-input-months');
+
+      const valEmiAmount = document.getElementById('val-emi-amount');
+      const valEmiRate = document.getElementById('val-emi-rate');
+      const valEmiMonths = document.getElementById('val-emi-months');
+
+      function calculateEMI() {
+        const principal = parseFloat(emiAmount.value);
+        const annualRate = parseFloat(emiRate.value);
+        const totalMonths = parseInt(emiMonths.value);
+
+        valEmiAmount.textContent = formatINR(principal);
+        valEmiRate.textContent = annualRate + '%';
+        
+        const yrs = totalMonths / 12;
+        valEmiMonths.textContent = totalMonths + ' Months (' + yrs + (yrs === 1 ? ' Yr)' : ' Yrs)');
+
+        const r = annualRate / 12 / 100;
+        let emi = 0;
+        if (r > 0) {
+          emi = principal * r * Math.pow(1 + r, totalMonths) / (Math.pow(1 + r, totalMonths) - 1);
+        } else {
+          emi = principal / totalMonths;
+        }
+
+        const totalPayable = emi * totalMonths;
+        const interest = totalPayable - principal;
+
+        document.getElementById('emi-out-monthly').textContent = formatINR(emi);
+        document.getElementById('emi-out-principal').textContent = formatINR(principal);
+        document.getElementById('emi-out-interest').textContent = formatINR(interest);
+        document.getElementById('emi-out-total').textContent = formatINR(totalPayable);
+      }
+
+      emiAmount.addEventListener('input', calculateEMI);
+      emiRate.addEventListener('input', calculateEMI);
+      emiMonths.addEventListener('input', calculateEMI);
+
+      /* ==================== 3. RETIREMENT CALCULATOR ==================== */
+      const retCurrAge = document.getElementById('ret-input-currage');
+      const retRetAge = document.getElementById('ret-input-retage');
+      const retExpenses = document.getElementById('ret-input-expenses');
+      const retInflation = document.getElementById('ret-input-inflation');
+
+      const valRetCurrage = document.getElementById('val-ret-currage');
+      const valRetRetage = document.getElementById('val-ret-retage');
+      const valRetExpenses = document.getElementById('val-ret-expenses');
+      const valRetInflation = document.getElementById('val-ret-inflation');
+
+      function calculateRetirement() {
+        let curr = parseInt(retCurrAge.value);
+        let ret = parseInt(retRetAge.value);
+        const exp = parseFloat(retExpenses.value);
+        const infl = parseFloat(retInflation.value);
+
+        // Constrain Ages logically
+        if (curr >= ret) {
+          ret = curr + 1;
+          retRetAge.value = ret;
+        }
+
+        valRetCurrage.textContent = curr + ' Yrs';
+        valRetRetage.textContent = ret + ' Yrs';
+        valRetExpenses.textContent = formatINR(exp);
+        valRetInflation.textContent = infl + '%';
+
+        const yearsLeft = ret - curr;
+        
+        // Expense at retirement: Expense * (1 + inflation)^yearsLeft
+        const futureExpense = exp * Math.pow(1 + (infl / 100), yearsLeft);
+
+        // Required Corpus: safe withdrawal / real return post retirement
+        // Assume post retirement return = 8% and years in retirement = 25
+        const postReturn = 8;
+        const yearsInRetirement = 25;
+        const realR = ((1 + (postReturn / 100)) / (1 + (infl / 100))) - 1;
+        
+        let corpus = 0;
+        if (realR > 0) {
+          corpus = (futureExpense * 12) * ((1 - Math.pow(1 + realR, -yearsInRetirement)) / realR);
+        } else {
+          corpus = (futureExpense * 12) * yearsInRetirement;
+        }
+
+        // Suggested Monthly SIP (to build this corpus at 12% return prior to retirement)
+        const sipRate = 12;
+        const sipR = sipRate / 12 / 100;
+        const totalSipMonths = yearsLeft * 12;
+        
+        let suggestedSip = 0;
+        if (totalSipMonths > 0) {
+          suggestedSip = corpus / (((Math.pow(1 + sipR, totalSipMonths) - 1) / sipR) * (1 + sipR));
+        } else {
+          suggestedSip = corpus;
+        }
+
+        document.getElementById('ret-out-corpus').textContent = formatTextCorpus(corpus);
+        document.getElementById('ret-out-future-expenses').textContent = formatINR(futureExpense);
+        document.getElementById('ret-out-sip').textContent = formatINR(suggestedSip) + ' / mo';
+        document.getElementById('ret-out-years-left').textContent = yearsLeft + (yearsLeft === 1 ? ' Year' : ' Years');
+      }
+
+      retCurrAge.addEventListener('input', calculateRetirement);
+      retRetAge.addEventListener('input', calculateRetirement);
+      retExpenses.addEventListener('input', calculateRetirement);
+      retInflation.addEventListener('input', calculateRetirement);
+
+      /* ==================== 4. INSURANCE CALCULATOR ==================== */
+      const insIncome = document.getElementById('ins-input-income');
+      const insDependents = document.getElementById('ins-input-dependents');
+      const insYears = document.getElementById('ins-input-years');
+      const insLoans = document.getElementById('ins-input-loans');
+
+      const valInsIncome = document.getElementById('val-ins-income');
+      const valInsDependents = document.getElementById('val-ins-dependents');
+      const valInsYears = document.getElementById('val-ins-years');
+      const valInsLoans = document.getElementById('val-ins-loans');
+
+      function calculateInsurance() {
+        const income = parseFloat(insIncome.value);
+        const deps = parseInt(insDependents.value);
+        const yrs = parseInt(insYears.value);
+        const loans = parseFloat(insLoans.value);
+
+        valInsIncome.textContent = formatINR(income);
+        valInsDependents.textContent = deps;
+        valInsYears.textContent = yrs + ' Yrs';
+        valInsLoans.textContent = formatINR(loans);
+
+        // HLV Formula: Cover = Income Replacement + Loans
+        // Adjust income replacement factor based on dependents
+        // No dependents: 50% replacement, 1-2: 70% replacement, 3+: 85% replacement
+        let replacementFactor = 0.70;
+        if (deps === 0) replacementFactor = 0.50;
+        else if (deps >= 3) replacementFactor = 0.85;
+
+        // Income Replacement = Income * Years * ReplacementFactor
+        const incomeReplacement = income * yrs * replacementFactor;
+        const totalCover = incomeReplacement + loans;
+
+        document.getElementById('ins-out-cover').textContent = formatTextCorpus(totalCover);
+        document.getElementById('ins-out-hlv').textContent = formatTextCorpus(incomeReplacement);
+        document.getElementById('ins-out-debt').textContent = formatTextCorpus(loans);
+        document.getElementById('ins-out-dep-factor').textContent = replacementFactor.toFixed(2) + 'x';
+
+        // Set detailed text description
+        const descBox = document.getElementById('ins-out-description');
+        descBox.innerHTML = `Based on the Human Life Value (HLV) method, your dependents (${deps}) require a <strong>${(replacementFactor*100)}%</strong> income replacement factor. Your coverage recommendation of <strong>${formatTextCorpus(totalCover)}</strong> is calculated by adding income replacement (<strong>${formatTextCorpus(incomeReplacement)}</strong>) across <strong>${yrs} years</strong> to retirement, and outstanding liabilities (<strong>${formatTextCorpus(loans)}</strong>).`;
+      }
+
+      insIncome.addEventListener('input', calculateInsurance);
+      insDependents.addEventListener('input', calculateInsurance);
+      insYears.addEventListener('input', calculateInsurance);
+      insLoans.addEventListener('input', calculateInsurance);
+
+      // Auto-calculate on load
+      calculateSIP();
+
+    })();
+
+    /* ====== WhatsApp send functions for each calculator ====== */
+    function sipToWA() {
+      openWhatsAppLead({
+        'Calculator':      'SIP',
+        'Monthly SIP':     document.getElementById('val-sip-amount').textContent,
+        'Expected Return': document.getElementById('val-sip-rate').textContent,
+        'Period':          document.getElementById('val-sip-years').textContent,
+        'Maturity Value':  document.getElementById('sip-out-maturity').textContent,
+        'Est. Returns':    document.getElementById('sip-out-returns').textContent,
+        'Page':            'Calculators — SIP'
+      });
+    }
+
+    function emiToWA() {
+      openWhatsAppLead({
+        'Calculator':     'EMI',
+        'Loan Amount':    document.getElementById('val-emi-amount').textContent,
+        'Interest Rate':  document.getElementById('val-emi-rate').textContent,
+        'Tenure':         document.getElementById('val-emi-months').textContent,
+        'Monthly EMI':    document.getElementById('emi-out-monthly').textContent,
+        'Total Payable':  document.getElementById('emi-out-total').textContent,
+        'Page':           'Calculators — EMI'
+      });
+    }
+
+    function retToWA() {
+      openWhatsAppLead({
+        'Calculator':        'Retirement',
+        'Required Corpus':   document.getElementById('ret-out-corpus').textContent,
+        'Suggested SIP':     document.getElementById('ret-out-sip').textContent,
+        'Years to Retire':   document.getElementById('ret-out-years-left').textContent,
+        'Page':              'Calculators — Retirement'
+      });
+    }
+
+    function insToWA() {
+      openWhatsAppLead({
+        'Calculator':        'Insurance Cover',
+        'Recommended Cover': document.getElementById('ins-out-cover').textContent,
+        'HLV Replacement':   document.getElementById('ins-out-hlv').textContent,
+        'Debt Settlement':   document.getElementById('ins-out-debt').textContent,
+        'Page':              'Calculators — Insurance'
+      });
+    }
+  </script>
+</body>
+</html>

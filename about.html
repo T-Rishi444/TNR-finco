@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about TNR SECURE SERVICES, our founding story, mission, milestones, and the expert advisors helping Indian families secure their futures.">
+  <title>About Us — TNR SECURE SERVICES</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Meet Your Advisor styles */
+    .advisor-section {
+      background: var(--off-white);
+      padding: 5rem 2rem;
+    }
+    
+    .advisor-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(26, 46, 74, 0.06);
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .advisor-avatar-wrapper {
+      flex-shrink: 0;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .advisor-avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .advisor-info h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    
+    .advisor-info .title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .advisor-info p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .advisor-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+        gap: 2rem;
+      }
+      .advisor-avatar-wrapper {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. PAGE HERO ========== -->
+  <section class="page-hero" id="about-hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <nav class="breadcrumb fade-in" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>About Us</span>
+      </nav>
+      <h1 class="fade-up">About TNR SECURE SERVICES</h1>
+      <p class="fade-up">Building financial security and client trust. Discover our commitment to making premium advisory services transparent and accessible.</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. COMPANY STORY ========== -->
+  <section class="section" id="company-story">
+    <div class="container">
+      <div class="grid-2" style="align-items: center;">
+        <div class="fade-up">
+          <span class="section-label">Our Journey</span>
+          <h2 class="section-title">Our Story</h2>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+            TNR SECURE SERVICES was founded with a mission to make quality financial planning accessible to every Indian family. With over 10 years of experience, we have helped our clients navigate volatile stock markets and rising medical inflation by building resilient insurance and investment portfolios.
+          </p>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+            Our business was built on a simple premise: financial products should be explained clearly, without complex jargon. We empower clients to understand where their hard-earned money is allocated and why, setting a firm foundation for consistent, long-term capital compounding.
+          </p>
+        </div>
+        
+        <!-- ========== MISSION & VISION CARDS ========== -->
+        <div class="stagger-children">
+          <!-- Mission Card -->
+          <div class="card" id="card-mission" style="margin-bottom: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem;">🎯</div>
+            <h3>Our Mission</h3>
+            <p>To deliver unbiased, comprehensive wealth advisory and protection solutions that empower families to secure their financial futures and fulfill life goals with complete confidence.</p>
+          </div>
+          <!-- Vision Card -->
+          <div class="card" id="card-vision">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem;">👁️</div>
+            <h3>Our Vision</h3>
+            <p>To become India's most trusted partner in personal finance, known for our client-first fiduciary standards, transparency, and digital-first advisory processes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. TIMELINE OF MILESTONES ========== -->
+  <section class="section section-dark" id="timeline-section">
+    <div class="container" style="max-width: 800px;">
+      <div class="section-header text-center fade-up">
+        <span class="section-label">Growth path</span>
+        <h2 class="section-title">Company Milestones</h2>
+        <p class="section-subtitle">Over a decade of expanding capabilities and helping clients secure achievements.</p>
+      </div>
+      
+      <div class="timeline stagger-children">
+        <!-- Milestone 2014 -->
+        <div class="timeline-item" id="ms-2014">
+          <div class="timeline-year">2014</div>
+          <h3>Company Founded</h3>
+          <p>TNR SECURE SERVICES starts operations in Mumbai, with a singular goal to simplify life insurance selections for retail households.</p>
+        </div>
+        <!-- Milestone 2017 -->
+        <div class="timeline-item" id="ms-2017">
+          <div class="timeline-year">2017</div>
+          <h3>1,000+ Client Milestone</h3>
+          <p>We expand our service offerings to mutual funds wealth management, crossing our first milestone of one thousand active client folios.</p>
+        </div>
+        <!-- Milestone 2020 -->
+        <div class="timeline-item" id="ms-2020">
+          <div class="timeline-year">2020</div>
+          <h3>AMFI Registration</h3>
+          <p>Licensed as an AMFI registered mutual fund distributor, letting us partner with all major asset management houses across India.</p>
+        </div>
+        <!-- Milestone 2023 -->
+        <div class="timeline-item" id="ms-2023">
+          <div class="timeline-year">2023</div>
+          <h3>Digital Platform Launch</h3>
+          <p>Launched a secure client portal for paperless e-KYC onboarding, SIP mandates, and daily consolidated asset valuation tracking.</p>
+        </div>
+        <!-- Milestone 2025 -->
+        <div class="timeline-item" id="ms-2025">
+          <div class="timeline-year">2025</div>
+          <h3>₹100 Crore AUM</h3>
+          <p>Managed assets under management (AUM) cross ₹100 Crores, solidifying our rank as a trusted regional advisory player.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. "WHY CHOOSE US" GRID ========== -->
+  <section class="section" id="about-why-choose-us">
+    <div class="container">
+      <div class="section-header text-center fade-up">
+        <span class="section-label">Our Values</span>
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="section-subtitle">Six distinct factors that distinguish TNR SECURE SERVICES from generic product agents.</p>
+      </div>
+      
+      <div class="grid-3 stagger-children">
+        <!-- Point 1 -->
+        <div class="card" id="why-expert">
+          <div class="card-icon gold">🎓</div>
+          <h3>Expert Advice</h3>
+          <p>Advisors carry active certifications and licensing, keeping up with macroeconomic changes to guide your asset choices.</p>
+        </div>
+        <!-- Point 2 -->
+        <div class="card" id="why-client-first">
+          <div class="card-icon gold">🤝</div>
+          <h3>Client First</h3>
+          <p>We work to match recommendations directly to your lifecycle goals and income brackets, not corporate commissions.</p>
+        </div>
+        <!-- Point 3 -->
+        <div class="card" id="why-transparency">
+          <div class="card-icon gold">🔍</div>
+          <h3>Transparent Operations</h3>
+          <p>No fine print or hidden charges. All commission ranges and product guidelines are disclosed upfront.</p>
+        </div>
+        <!-- Point 4 -->
+        <div class="card" id="why-unbiased">
+          <div class="card-icon gold">⚖️</div>
+          <h3>Unbiased Selection</h3>
+          <p>Choose from over 50+ insurance partners and major mutual fund houses. We work for you, not the insurance companies.</p>
+        </div>
+        <!-- Point 5 -->
+        <div class="card" id="why-claims">
+          <div class="card-icon gold">🏥</div>
+          <h3>24/7 Claim Support</h3>
+          <p>We don't vanish after policy sales. A dedicated manager guides your family during health and death claim settlements.</p>
+        </div>
+        <!-- Point 6 -->
+        <div class="card" id="why-digital">
+          <div class="card-icon gold">📱</div>
+          <h3>Digital Processing</h3>
+          <p>Paperless KYC processing, online policy issue trackers, and a unified app dashboard to check returns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. MEET YOUR ADVISOR SECTION ========== -->
+  <section class="advisor-section" id="meet-advisor-section">
+    <div class="container">
+      <div class="section-header text-center fade-up">
+        <span class="section-label">Leadership</span>
+        <h2 class="section-title">Meet Your Advisor</h2>
+        <p class="section-subtitle">Get to know the principal planner behind TNR SECURE SERVICES.</p>
+      </div>
+      
+      <div class="advisor-card fade-up">
+        <!-- Advisor Avatar -->
+        <div class="advisor-avatar-wrapper">
+          <img src="advisor_portrait.png" alt="Thirupathi Naidu R.">
+        </div>
+        <!-- Advisor Info -->
+        <div class="advisor-info">
+          <h3>Thirupathi Naidu R.</h3>
+          <div class="title">Founder & Principal Planner</div>
+          <p>Thirupathi Naidu R. founded TNR SECURE SERVICES with a vision to bring structured wealth management to Indian retail households. Holding an MBA in Finance and certification as an insurance and mutual fund specialist, he has spent over a decade advising families on risk planning, retirement strategies, and capital compounding.</p>
+          <p>He believes that a successful plan is built on active listening and rigorous analysis. "My goal is to construct inflation-proof financial covers that give our clients peace of mind. We align every investment to a tangible dream — education, home, or a comfortable retirement."</p>
+          <div>
+            <a href="contact.html" class="btn btn-primary" id="btn-advisor-contact">Book Consultation with Advisor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- nav.js injects navbar, footer, WhatsApp FAB -->
+  <script src="nav.js"></script>
+</body>
+</html>

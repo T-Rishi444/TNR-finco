@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Invest in mutual funds systematically with TNR SECURE SERVICES. Calculate SIPs, explore tax-saving ELSS funds, and build custom goals.">
+  <title>Mutual Fund Investments — TNR SECURE SERVICES</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styling for 5-card layout centering the bottom row */
+    .five-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2rem;
+    }
+    
+    .five-grid .card {
+      grid-column: span 2;
+    }
+    
+    /* Center the last two cards on the second row */
+    .five-grid .card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+    
+    .five-grid .card:nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+
+    /* Disclaimer Section */
+    .disclaimer-box {
+      border-top: 1px solid var(--gray-100);
+      padding-top: 2rem;
+      margin-top: 4rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      text-align: justify;
+    }
+    
+    @media (max-width: 991px) {
+      .five-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .five-grid .card {
+        grid-column: span 1 !important;
+      }
+    }
+    
+    @media (max-width: 568px) {
+      .five-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. PAGE HERO ========== -->
+  <section class="page-hero" id="mf-hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <nav class="breadcrumb fade-in" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Mutual Funds</span>
+      </nav>
+      <h1 class="fade-up">Mutual Fund Investments - Grow Your Wealth Systematically</h1>
+      <p class="fade-up">Empower your dreams with objective-led investing. We provide a hand-picked list of mutual fund schemes aligned to your safety criteria, horizon, and target return parameters.</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. FIVE INVESTMENT CATEGORY CARDS ========== -->
+  <section class="section section-dark" id="mf-categories">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Investment Types</span>
+        <h2 class="section-title">Investment Solutions for Every Goal</h2>
+        <p class="section-subtitle">Whether saving taxes or planning retirement, find the right portfolio structure to lock in solid long-term growth.</p>
+      </div>
+      <div class="five-grid stagger-children">
+        <!-- Card 1 — SIP Investment Plans -->
+        <a href="#sip-enquiry-section" onclick="selectGoal('Wealth Creation')" class="card" id="card-sip-investment">
+          <div class="card-icon">📅</div>
+          <h3>SIP Investment Plans</h3>
+          <p>Instill financial discipline with Systematic Investment Plans. Allocate small sums monthly and harness the power of compounding to build a massive financial corpus over time.</p>
+          <span class="card-link">Start a SIP →</span>
+        </a>
+        <!-- Card 2 — ELSS Tax Saving Funds -->
+        <a href="#sip-enquiry-section" onclick="selectGoal('Tax Saving')" class="card" id="card-elss-tax">
+          <div class="card-icon gold">ELSS</div>
+          <h3>ELSS Tax Saving Funds</h3>
+          <p>Get high equity returns and deduct up to ₹1.5 Lakhs from your taxable income under Section 80C. ELSS funds have the shortest lock-in period (3 years) among all tax-saving options.</p>
+          <span class="card-link">Invest in ELSS →</span>
+        </a>
+        <!-- Card 3 — Children's Future Planning -->
+        <a href="#sip-enquiry-section" onclick="selectGoal('Children Education')" class="card" id="card-children-future">
+          <div class="card-icon">🎓</div>
+          <h3>Children's Future Planning</h3>
+          <p>Secure their education and wedding needs. We construct low-volatility hybrid portfolios that grow steadily, ensuring money is available exactly when milestones arrive.</p>
+          <span class="card-link">Plan child's future →</span>
+        </a>
+        <!-- Card 4 — Retirement Planning -->
+        <a href="#sip-enquiry-section" onclick="selectGoal('Retirement')" class="card" id="card-retirement">
+          <div class="card-icon gold">👵👴</div>
+          <h3>Retirement Planning</h3>
+          <p>Accumulate inflation-beating wealth to enjoy an independent retired life. Set up Systematic Withdrawal Plans (SWP) to generate steady monthly pension inflows post-retirement.</p>
+          <span class="card-link">Plan retirement →</span>
+        </a>
+        <!-- Card 5 — Goal-Based Investments -->
+        <a href="#sip-enquiry-section" onclick="selectGoal('Other')" class="card" id="card-goal-based">
+          <div class="card-icon">🎯</div>
+          <h3>Goal-Based Investments</h3>
+          <p>Align investments to short or long-term dreams: buying a home, purchasing a car, or taking a dream vacation. We match timelines to liquid, debt, or equity assets.</p>
+          <span class="card-link">Start goal planning →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. "HOW SIP WORKS" SECTION ========== -->
+  <section class="section" id="how-sip-works">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Process Flow</span>
+        <h2 class="section-title">How SIP Works</h2>
+        <p class="section-subtitle">Systematic Investment Plans simplify wealth creation by automating your investment cycle. Here is the seamless process flow:</p>
+      </div>
+      <div class="process-steps fade-up">
+        <!-- Step 1 -->
+        <div class="process-step" id="step-choose-fund">
+          <div class="step-number">1</div>
+          <h4>Choose Fund</h4>
+          <p>Select a fund matched to your risk capacity (low, moderate, high) and objective based on advice from our AMFI-registered distributor team.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="process-step" id="step-set-amount">
+          <div class="step-number">2</div>
+          <h4>Set Amount</h4>
+          <p>Determine your monthly budget. You can start investing with as little as ₹500/month and scale up later as your salary increases.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="process-step" id="step-auto-debit">
+          <div class="step-number">3</div>
+          <h4>Auto-Debit Monthly</h4>
+          <p>Authorize a secure mandate from your bank account. The set amount is debited automatically every month on your preferred date.</p>
+        </div>
+        <!-- Step 4 -->
+        <div class="process-step" id="step-watch-grow">
+          <div class="step-number">4</div>
+          <h4>Watch It Grow</h4>
+          <p>Each debit buys fund units at the prevailing NAV. Over years, compounding interest and rupee cost averaging multiply your net worth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. SIP ENQUIRY FORM SECTION ========== -->
+  <section class="section section-dark" id="sip-enquiry-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Enquiry Form</span>
+        <h2 class="section-title">Start Your SIP Mutual Fund Journey</h2>
+        <p class="section-subtitle">Send your investment parameters and one of our AMFI advisors will build a personalized mutual fund basket for you.</p>
+      </div>
+      <div class="calc-container fade-up" style="max-width: 650px;">
+        <div id="sip-form-wrapper">
+          <form id="sip-enquiry-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="sip-name">Full Name *</label>
+              <input type="text" id="sip-name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sip-mobile">Mobile Number *</label>
+                <input type="tel" id="sip-mobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+              </div>
+              <div class="form-group">
+                <label for="sip-email">Email Address *</label>
+                <input type="email" id="sip-email" placeholder="name@email.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sip-monthly-amount">Intended Monthly Investment (₹) *</label>
+                <input type="number" id="sip-monthly-amount" placeholder="e.g. 5000" min="500" required>
+              </div>
+              <div class="form-group">
+                <label for="sip-goal">Investment Goal *</label>
+                <select id="sip-goal" required>
+                  <option value="" disabled selected>Select goal type...</option>
+                  <option value="Wealth Creation">Wealth Creation</option>
+                  <option value="Retirement">Retirement Planning</option>
+                  <option value="Children Education">Children's Future Planning</option>
+                  <option value="Tax Saving">Tax Saving (ELSS)</option>
+                  <option value="Other">Other Objective</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sip-horizon">Expected Investment Horizon *</label>
+              <select id="sip-horizon" required>
+                <option value="" disabled selected>Select holding tenure...</option>
+                <option value="1-3 years">1 - 3 Years (Short Term)</option>
+                <option value="3-5 years">3 - 5 Years (Medium Term)</option>
+                <option value="5-10 years">5 - 10 Years (Long Term)</option>
+                <option value="10+ years">10+ Years (Wealth Compounding)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-sip-submit" style="width: 100%; justify-content: center; margin-top: 1rem;">
+              Submit SIP Inquiry →
+            </button>
+          </form>
+        </div>
+        <div id="sip-success" style="display: none;" class="wa-success-note visible">
+          WhatsApp opened — send the message if it did not open automatically.
+          <br><br>
+          <button onclick="resetSipForm()" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.6rem 1.5rem; margin-top: 0.5rem;">Submit Another Inquiry</button>
+        </div>
+      </div>
+
+      <!-- ========== 5. RISK DISCLAIMER PARAGRAPH ========== -->
+      <div class="disclaimer-box fade-in">
+        <p><strong>Mutual Fund Risk Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. The NAV of the schemes may go up or down depending upon the factors and forces affecting the securities market including the fluctuations in the interest rates. Past performance of the sponsors, AMC or mutual fund schemes do not guarantee future performance of the schemes. TNR SECURE SERVICES acts purely as an AMFI registered distributor of mutual funds and does not offer formal advisory guarantees on returns. Investors must align their fund picks with their unique risk appetite before investing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- nav.js injects navbar, footer, WhatsApp FAB -->
+  <script src="leads.js"></script>
+  <script src="nav.js"></script>
+
+  <!-- JS Handlers -->
+  <script>
+    // Goal selection on card clicks
+    function selectGoal(goalValue) {
+      const goalSelect = document.getElementById('sip-goal');
+      if (goalSelect) goalSelect.value = goalValue;
+    }
+
+    // Submit handler — opens WhatsApp with prefilled SIP lead
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      var form = event.target;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      openWhatsAppLead({
+        'Name':      document.getElementById('sip-name').value.trim(),
+        'Mobile':    document.getElementById('sip-mobile').value.trim(),
+        'Email':     document.getElementById('sip-email').value.trim(),
+        'Monthly Investment': '\u20b9' + document.getElementById('sip-monthly-amount').value,
+        'Goal':      document.getElementById('sip-goal').value,
+        'Horizon':   document.getElementById('sip-horizon').value,
+        'Page':      'Mutual Funds — SIP Enquiry'
+      });
+
+      document.getElementById('sip-form-wrapper').style.display = 'none';
+      document.getElementById('sip-success').style.display = 'block';
+    }
+
+    // Reset handler
+    function resetSipForm() {
+      document.getElementById('sip-enquiry-form').reset();
+      document.getElementById('sip-success').style.display = 'none';
+      document.getElementById('sip-form-wrapper').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+---
+description: Route UI work through taste, web-design-guidelines, and awesome-design-md
+alwaysApply: true
+---
+
+# Design skills (project-independent)
+
+UI work uses these skills, not site-specific brand docs:
+
+1. **design-taste-frontend** (`.cursor/skills/design-taste-frontend/SKILL.md`) — landing pages, portfolios, redesigns. Infer the brief first. Avoid templated AI aesthetics.
+2. **web-design-guidelines** (`.cursor/skills/web-design-guidelines/SKILL.md`) — audit UI against Vercel Web Interface Guidelines. Fetch latest rules from the skill's source URL, then report `file:line` findings.
+3. **awesome-design-md** (`.cursor/skills/awesome-design-md/SKILL.md`) — load a catalog `DESIGN.md` only when the user names a brand or asks for DESIGN.md tokens.
+
+Read the matching skill before generating or reviewing UI. Do not invent a project design system in rules. Do not copy a catalog brand onto the product unless the user asks for that look.

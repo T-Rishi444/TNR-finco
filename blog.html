@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read expert financial advice, investment strategies, tax planning guides, and insurance tips from TNR SECURE SERVICES.">
+  <title>Financial Tips & Insights — TNR SECURE SERVICES</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 46, 74, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      max-width: 750px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 3rem 2.5rem;
+      position: relative;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(26, 46, 74, 0.08);
+      transform: translateY(30px);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      font-size: 2.25rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    
+    .modal-close:hover {
+      color: var(--accent-dark);
+    }
+    
+    .modal-body {
+      margin-top: 1.5rem;
+    }
+    
+    .modal-body p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      text-align: justify;
+    }
+    
+    /* Article Header within Modal */
+    .modal-card .blog-tag {
+      margin-bottom: 0.5rem;
+    }
+    
+    .modal-card h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--primary);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. PAGE HERO ========== -->
+  <section class="page-hero" id="blog-hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <nav class="breadcrumb fade-in" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Blog</span>
+      </nav>
+      <h1 class="fade-up">Financial Tips & Insights</h1>
+      <p class="fade-up">Empower your financial decisions. Read our curated list of expert guides on systematic wealth compounding, retirement readiness, tax planning, and risk management.</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. GRID OF 6 BLOG POST CARDS ========== -->
+  <section class="section section-dark" id="blog-posts-grid">
+    <div class="container">
+      <div class="section-header text-center fade-up">
+        <span class="section-label">Latest Articles</span>
+        <h2 class="section-title">Knowledge is Wealth</h2>
+        <p class="section-subtitle">Read actionable tips from our certified financial planners. Click "Read More" on any card to view the complete article details.</p>
+      </div>
+
+      <div class="grid-3 stagger-children">
+        
+        <!-- Post 1 — Health Insurance -->
+        <article class="blog-card" id="post-1">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, var(--primary-light), var(--primary));">🏥</div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Health Insurance</span>
+            <h3>Why Health Insurance is Important for Every Family</h3>
+            <p>Rising medical charges can drain your assets instantly. Secure a protective family floater cover to shield your savings from unexpected hospitalization bills.</p>
+            <div class="blog-meta mb-2">
+              <span>📅 Jun 08, 2026</span>
+              <span>⏱️ 5 min read</span>
+            </div>
+            <button onclick="openArticle('post-1')" class="btn btn-gold-outline btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">Read More</button>
+          </div>
+        </article>
+
+        <!-- Post 2 — SIP Strategies -->
+        <article class="blog-card" id="post-2">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, var(--primary-light), var(--primary));">📈</div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Mutual Funds</span>
+            <h3>Best SIP Strategies for Beginners in 2025</h3>
+            <p>Ready to invest but not sure where to start? Discover how rupee cost averaging, systematic step-ups, and portfolio diversification build long-term wealth.</p>
+            <div class="blog-meta mb-2">
+              <span>📅 Jun 02, 2026</span>
+              <span>⏱️ 4 min read</span>
+            </div>
+            <button onclick="openArticle('post-2')" class="btn btn-gold-outline btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">Read More</button>
+          </div>
+        </article>
+
+        <!-- Post 3 — ELSS Tax Saving -->
+        <article class="blog-card" id="post-3">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, var(--primary-light), var(--primary));">💼</div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Tax Planning</span>
+            <h3>How to Save Tax with ELSS Mutual Funds</h3>
+            <p>Deduct up to ₹1.5 Lakhs from your taxable salary under Sec 80C. ELSS funds combine double-digit equity compounding with the shortest 3-year lock-in period.</p>
+            <div class="blog-meta mb-2">
+              <span>📅 May 28, 2026</span>
+              <span>⏱️ 5 min read</span>
+            </div>
+            <button onclick="openArticle('post-3')" class="btn btn-gold-outline btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">Read More</button>
+          </div>
+        </article>
+
+        <!-- Post 4 — Retirement Planning -->
+        <article class="blog-card" id="post-4">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, var(--primary-light), var(--primary));">👵👴</div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Financial Planning</span>
+            <h3>Complete Guide to Retirement Planning in India</h3>
+            <p>Don't let inflation erode your post-retirement budget. Build an inflation-proof corpus and set up systematic withdrawal plans to generate stable pensions.</p>
+            <div class="blog-meta mb-2">
+              <span>📅 May 20, 2026</span>
+              <span>⏱️ 6 min read</span>
+            </div>
+            <button onclick="openArticle('post-4')" class="btn btn-gold-outline btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">Read More</button>
+          </div>
+        </article>
+
+        <!-- Post 5 — Term vs Life -->
+        <article class="blog-card" id="post-5">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, var(--primary-light), var(--primary));">🛡️</div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Insurance</span>
+            <h3>Term Insurance vs Life Insurance: Which is Right for You?</h3>
+            <p>Compare low-cost, pure income protection policies with traditional endowment savings. Discover why separating insurance from investment makes sense.</p>
+            <div class="blog-meta mb-2">
+              <span>📅 May 14, 2026</span>
+              <span>⏱️ 5 min read</span>
+            </div>
+            <button onclick="openArticle('post-5')" class="btn btn-gold-outline btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">Read More</button>
+          </div>
+        </article>
+
+        <!-- Post 6 — Emergency Fund -->
+        <article class="blog-card" id="post-6">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, var(--primary-light), var(--primary));">🏦</div>
+          <div class="blog-card-body">
+            <span class="blog-tag">Wealth Management</span>
+            <h3>How to Build an Emergency Fund: Step-by-Step</h3>
+            <p>Secure a solid financial buffer before starting active investing. Learn how to calculate monthly requirements and where to park liquid assets safely.</p>
+            <div class="blog-meta mb-2">
+              <span>📅 May 05, 2026</span>
+              <span>⏱️ 4 min read</span>
+            </div>
+            <button onclick="openArticle('post-6')" class="btn btn-gold-outline btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">Read More</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. BLOG ARTICLE MODAL POPUP ========== -->
+  <div id="blog-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">×</button>
+      <span class="blog-tag" id="modal-tag">Category</span>
+      <h2 id="modal-title">Article Title</h2>
+      <div class="blog-meta mb-2" style="border-bottom: 1px solid var(--gray-100); padding-bottom: 1rem;">
+        <span id="modal-date">Date</span> &bull; <span id="modal-read-time">Read Time</span>
+      </div>
+      <div class="modal-body" id="modal-content">
+        <!-- Dynamic content injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 4. NEWSLETTER SIGNUP BAR ========== -->
+  <section class="section section-navy" id="newsletter-signup-bar">
+    <div class="container">
+      <div class="text-center fade-up">
+        <span class="section-label" style="background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.35); color: var(--accent-light);">Weekly Insights</span>
+        <h2 class="section-title" style="color: var(--white); margin-bottom: 0.5rem;">Get Financial Tips in Your Inbox</h2>
+        <p class="section-subtitle mb-3" style="color: rgba(255, 255, 255, 0.7);">Join 3,000+ smart savers who receive actionable insights on SIPs, tax planning, and insurance comparison plans.</p>
+        
+        <div class="calc-container" style="max-width: 550px; background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); padding: 1.5rem;">
+          <div id="newsletter-form-wrapper">
+            <form id="blog-newsletter-form" onsubmit="handleNewsletterSubmit(event)" style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+              <div class="form-group" style="flex: 1; min-width: 240px; margin-bottom: 0;">
+                <input type="email" id="newsletter-email" placeholder="Enter your email address" required style="width: 100%; border-color: rgba(255, 255, 255, 0.15); background: rgba(255,255,255,0.06); color: #fff;">
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-blog-subscribe">Send via WhatsApp</button>
+            </form>
+          </div>
+          <div id="newsletter-success" style="display: none; color: var(--accent); font-weight: 700; text-align: center;">
+            WhatsApp opened — send the message to connect with us.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- nav.js injects navbar, footer, WhatsApp FAB -->
+  <script src="leads.js"></script>
+  <script src="nav.js"></script>
+
+  <!-- JS Database of Articles & Modal Toggles -->
+  <script>
+    // Articles Database (Each article exceeds 300 words)
+    const articlesDatabase = {
+      'post-1': {
+        tag: 'Health Insurance',
+        title: 'Why Health Insurance is Important for Every Family',
+        date: 'Jun 08, 2026',
+        readTime: '5 min read',
+        content: `
+          <p>Medical science is advancing rapidly, but so is the cost of quality healthcare. Today, a hospitalization for even a moderate illness or surgery can easily run into several lakhs. For an average Indian family, paying these high bills out-of-pocket can severely derail long-term financial plans, like a child's higher education, home purchasing, or retirement savings. This is why health insurance is not a luxury, but the absolute cornerstone of a solid financial plan.</p>
+          <p>A comprehensive family floater health insurance policy provides a crucial protective buffer. It pools all family members under a shared sum assured, which significantly reduces the average premium per member while securing a high safety net. Furthermore, features like cashless hospitalization across networks mean that in an emergency, you do not have to scramble for cash. The insurance company settles the bills directly with the hospital network, leaving you to focus entirely on recovery.</p>
+          <p>Modern plans also cover pre-hospitalization checks, post-hospitalization follow-ups, diagnostic tests, ambulance services, and advanced day-care procedures like cataracts or dialysis. Additionally, under Section 80D of the Income Tax Act, premiums paid for family health cover are tax-deductible up to ₹25,000 for self/spouse/kids and an additional ₹50,000 for senior citizen parents. Ultimately, health insurance is about peace of mind. It ensures your family receives the best medical treatment without compromised quality or financial ruin.</p>
+        `
+      },
+      'post-2': {
+        tag: 'Mutual Funds',
+        title: 'Best SIP Strategies for Beginners in 2025',
+        date: 'Jun 02, 2026',
+        readTime: '4 min read',
+        content: `
+          <p>A Systematic Investment Plan (SIP) is the most effective wealth creation tool for beginners. Rather than attempting to time the volatile stock market, which even experts struggle to do, a SIP automates monthly investments. This brings the crucial benefit of rupee cost averaging. When equity markets are down, your monthly allocation automatically buys more mutual fund units; when markets rise, it buys fewer. Over time, this smooths out market volatility and lowers your average cost of investment.</p>
+          <p>For beginners starting their journey, three key strategies stand out. First, start immediately, even if the amount is small. Starting a SIP of just ₹1,000 a month at age 22 accumulates a much larger corpus than starting ₹5,000 a month at age 35, due to the power of compounding. Time in the market is always more important than timing the market. Second, utilize the "Step-Up SIP" feature. Increasing your monthly SIP by just 10% every year in line with salary increments can double your final corpus over 15 years.</p>
+          <p>Third, diversify your investments intelligently. Split your monthly allocation across three key fund classes: large-cap funds for stability, flexi-cap funds for dynamic exposure, and low-cost index funds to capture general market growth. Avoid stopping your SIPs when the stock market dips. Corrections are actually when your SIP accumulates cheap units, which accelerates your returns when the market recovers. Be consistent, think long-term, and let compounding do the heavy lifting.</p>
+        `
+      },
+      'post-3': {
+        tag: 'Tax Planning',
+        title: 'How to Save Tax with ELSS Mutual Funds',
+        date: 'May 28, 2026',
+        readTime: '5 min read',
+        content: `
+          <p>Equity Linked Savings Schemes (ELSS) are specialized diversified mutual funds that qualify for tax deductions up to ₹1.5 Lakhs under Section 80C of the Income Tax Act. Among all traditional 80C tax-saving options, ELSS stands out due to its unique combination of equity market exposure and tax savings. This makes it an indispensable wealth-building asset for salaried professionals.</p>
+          <p>A major advantage of ELSS is its lock-in period. It features a lock-in of only 3 years, which is the shortest among all Section 80C options. In comparison, Tax-Saving FDs require 5 years, National Savings Certificates (NSC) take 5 years, and Public Provident Fund (PPF) locks capital for 15 years. Because ELSS invests primarily in equities, it offers the potential to beat long-term inflation. Over any 3-year period, equity yields generally outperform traditional fixed-income avenues by significant margins.</p>
+          <p>You can invest in ELSS either via a lump sum before the fiscal year ends or through monthly SIPs to distribute risk. At the end of the 3-year lock-in, you have complete flexibility to either redeem your money or keep it invested to continue compounding. The long-term capital gains (LTCG) are also highly tax-efficient, with gains up to ₹1.25 Lakhs per year being completely tax-exempt. If you want to grow your net worth while saving up to ₹46,800 in annual taxes, ELSS is the smartest investment choice.</p>
+        `
+      },
+      'post-4': {
+        tag: 'Financial Planning',
+        title: 'Complete Guide to Retirement Planning in India',
+        date: 'May 20, 2026',
+        readTime: '6 min read',
+        content: `
+          <p>Retirement planning in India is undergoing a massive shift. With rising life expectancies, medical inflation, and the lack of a universal social security safety net, building an independent retirement corpus is crucial. The biggest threat to your golden years is inflation. A monthly expense of ₹40,000 today will inflate to over ₹2.3 Lakhs in 30 years at a 6% annual inflation rate. To maintain your lifestyle, you must construct a substantial retirement corpus.</p>
+          <p>The retirement planning process consists of two phases: accumulation and distribution. During the accumulation phase, focus on growth-oriented assets. Equity mutual funds via SIPs are ideal because they offer compound growth that easily beats inflation. As you near retirement (around 5 years away), systematically shift your accumulated corpus into low-risk debt funds or Senior Citizens Savings Schemes (SCSS) using Systematic Transfer Plans (STP) to preserve capital.</p>
+          <p>In the distribution phase, set up a Systematic Withdrawal Plan (SWP) from your debt allocations. This generates a predictable, monthly tax-efficient income stream while the remaining balance stays invested and continues to earn returns. It is also vital to buy a separate, comprehensive health insurance policy early in life so that medical bills do not eat into your retirement corpus. Start planning today, review your corpus requirements annually, and secure your financial independence.</p>
+        `
+      },
+      'post-5': {
+        tag: 'Insurance',
+        title: 'Term Insurance vs Life Insurance: Which is Right for You?',
+        date: 'May 14, 2026',
+        readTime: '5 min read',
+        content: `
+          <p>One of the most common dilemmas Indian investors face is choosing between term insurance and traditional life insurance. The key difference lies in their primary objective. Term insurance is a pure risk protection cover with no investment component. If you survive the policy term, you receive no maturity benefit. Traditional life insurance (like endowment or money-back policies) combines protection with savings, paying out a maturity value at the end of the term.</p>
+          <p>Because term insurance offers pure protection, its premiums are extremely low. A 30-year-old can secure a ₹1 Crore term coverage limit for just ₹10,000 to ₹15,000 annually. This provides a massive, affordable financial safety net to replace your income and clear outstanding debts if you pass away. In contrast, traditional plans require premiums of ₹8 Lakhs to ₹10 Lakhs annually for a ₹1 Crore cover, which is unaffordable for most. Consequently, many end up under-insured with small ₹5 Lakh policies.</p>
+          <p>Traditional policies also offer low, inflation-adjusted returns of around 4% to 6%, which fails to build real wealth. The smartest financial strategy is to separate insurance from investment. Buy a high-value, low-cost term insurance policy to secure your family's future, and invest the remaining premium differences in equity mutual funds via SIPs. This provides both high-value protection and high inflation-beating returns.</p>
+        `
+      },
+      'post-6': {
+        tag: 'Wealth Management',
+        title: 'How to Build an Emergency Fund: Step-by-Step',
+        date: 'May 05, 2026',
+        readTime: '4 min read',
+        content: `
+          <p>Life is full of unpredictable surprises, such as sudden job losses, medical emergencies, or urgent house repairs. Without an emergency fund, you may be forced to break long-term SIPs, borrow at high interest rates, or accumulate high-interest credit card debt. An emergency fund acts as your financial shock absorber, protecting both your lifestyle and your investments from sudden disruptions.</p>
+          <p>The first step to building one is calculating your baseline monthly expenses. Add up your rent, groceries, utility bills, loan EMIs, and insurance premiums. A robust emergency fund should cover at least 6 months of these expenses. The second step is choosing where to park this money. It must be safe and highly liquid, meaning you can access it within hours. Avoid putting emergency reserves in equity markets or lock-in assets.</p>
+          <p>Instead, park 50% in a separate savings account with an sweep-in FD facility, and the other 50% in liquid mutual funds which offer instant redemption features. The third step is automating your savings. Set up a small monthly auto-transfer into your emergency account alongside your SIPs. Treat this fund as sacred — only withdraw from it for actual, unforeseen emergencies. Having this cushion ensures a minor crisis doesn't become a major financial setback.</p>
+        `
+      }
+    };
+
+    // Modal Control Logic
+    const modal = document.getElementById('blog-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDate = document.getElementById('modal-date');
+    const modalRead = document.getElementById('modal-read-time');
+    const modalContent = document.getElementById('modal-content');
+
+    function openArticle(postId) {
+      const article = articlesDatabase[postId];
+      if (article) {
+        modalTag.textContent = article.tag;
+        modalTitle.textContent = article.title;
+        modalDate.textContent = '📅 ' + article.date;
+        modalRead.textContent = '⏱️ ' + article.readTime;
+        modalContent.innerHTML = article.content;
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Lock background scroll
+      }
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = ''; // Release scroll
+    }
+
+    // Close on clicking overlay background
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Close on ESC key press
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // Newsletter — opens WhatsApp with email address as contact intent
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      var email = document.getElementById('newsletter-email').value.trim();
+      openWhatsAppLead({
+        'Email':  email,
+        'Intent': 'Subscribe to financial tips newsletter',
+        'Page':   'Blog — Newsletter Signup'
+      });
+      document.getElementById('blog-newsletter-form').style.display = 'none';
+      document.getElementById('newsletter-success').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

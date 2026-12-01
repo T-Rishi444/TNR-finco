@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore life, health, and specialized insurance solutions with TNR SECURE SERVICES. Compare plans, calculate coverage, and request quotes online.">
+  <title>Insurance Services — TNR SECURE SERVICES</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Accordion styles */
+    .accordion-item {
+      margin-bottom: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(26, 46, 74, 0.06);
+      background: var(--white);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    
+    .accordion-header {
+      padding: 1.25rem 1.5rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+      user-select: none;
+    }
+    
+    .accordion-header:hover {
+      background: rgba(245, 158, 11, 0.06);
+    }
+    
+    .accordion-icon {
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+      transition: transform 0.3s ease;
+    }
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+      padding: 0 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    
+    .accordion-item.active {
+      border-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 8px 24px rgba(10, 25, 47, 0.08), 0 0 12px rgba(245, 158, 11, 0.1);
+    }
+    
+    .accordion-item.active .accordion-header {
+      background: rgba(26, 46, 74, 0.02);
+      border-bottom: 1px solid rgba(26, 46, 74, 0.04);
+    }
+    
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+    
+    .accordion-item.active .accordion-content {
+      max-height: 1000px;
+      padding: 1.25rem 1.5rem;
+      transition: max-height 0.3s cubic-bezier(0.99, 0.01, 0.99, 0.01);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. PAGE HERO ========== -->
+  <section class="page-hero" id="insurance-hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <nav class="breadcrumb fade-in" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Insurance</span>
+      </nav>
+      <h1 class="fade-up">Insurance Services - Protect What Matters Most</h1>
+      <p class="fade-up">From health emergencies to term life security, we help you choose custom insurance packages to cover your risks, safeguard your savings, and protect your loved ones.</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. SIX SERVICE CARDS ========== -->
+  <section class="section section-dark" id="insurance-types">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Our Policies</span>
+        <h2 class="section-title">Insurance Products for Every Need</h2>
+        <p class="section-subtitle">Select a policy class to view details and request a customized coverage comparison from top insurers.</p>
+      </div>
+      <div class="grid-3 stagger-children">
+        <!-- Card 1 — Health Insurance -->
+        <div class="card" id="card-health">
+          <div class="card-icon">🏥</div>
+          <h3>Health Insurance</h3>
+          <p>Secure cashless hospitalisation coverage at 10,000+ top hospitals. Protect your bank balance from sudden high medical costs, medical treatments, and day-care procedures.</p>
+          <div class="mt-3">
+            <a href="#quote-form-section" onclick="selectService('Health Insurance')" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Get Quote</a>
+          </div>
+        </div>
+        <!-- Card 2 — Term Insurance -->
+        <div class="card" id="card-term">
+          <div class="card-icon gold">🛡️</div>
+          <h3>Term Insurance</h3>
+          <p>Unmatched financial security for your dependents. Term insurance plans offer high sum assured coverage at low premium rates, keeping your family safe in your absence.</p>
+          <div class="mt-3">
+            <a href="#quote-form-section" onclick="selectService('Term Insurance')" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Get Quote</a>
+          </div>
+        </div>
+        <!-- Card 3 — Life Insurance -->
+        <div class="card" id="card-life">
+          <div class="card-icon">👪</div>
+          <h3>Life Insurance</h3>
+          <p>Plan lifetime financial security with structured endowment plans, money-back policies, and Unit Linked Insurance Plans (ULIPs) combining protection with wealth creation.</p>
+          <div class="mt-3">
+            <a href="#quote-form-section" onclick="selectService('Life Insurance')" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Get Quote</a>
+          </div>
+        </div>
+        <!-- Card 4 — Family Floater Plans -->
+        <div class="card" id="card-floater">
+          <div class="card-icon gold">👨‍👩‍👧‍👦</div>
+          <h3>Family Floater Plans</h3>
+          <p>Consolidate health cover under one policy for your spouse, children, and parents. Shared floater balances maximize total sum coverage limits while lowering average premiums.</p>
+          <div class="mt-3">
+            <a href="#quote-form-section" onclick="selectService('Family Floater Plans')" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Get Quote</a>
+          </div>
+        </div>
+        <!-- Card 5 — Senior Citizen Plans -->
+        <div class="card" id="card-senior">
+          <div class="card-icon">👵👴</div>
+          <h3>Senior Citizen Plans</h3>
+          <p>Tailored health coverage for elderly parents aged 60+. Covers pre-existing diseases, day-care treatments, and high OPD charges with minimal waiting durations.</p>
+          <div class="mt-3">
+            <a href="#quote-form-section" onclick="selectService('Senior Citizen Plans')" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Get Quote</a>
+          </div>
+        </div>
+        <!-- Card 6 — Critical Illness Cover -->
+        <div class="card" id="card-critical">
+          <div class="card-icon gold">🩺</div>
+          <h3>Critical Illness Cover</h3>
+          <p>Get lump-sum payouts upon diagnosing major illnesses like cancer, stroke, or cardiovascular diseases. Provides complete cash cushion for extensive treatment recovery.</p>
+          <div class="mt-3">
+            <a href="#quote-form-section" onclick="selectService('Critical Illness Cover')" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. DYNAMIC INSURANCE & QUOTE WIZARD ========== -->
+  <section class="section" id="quote-form-section">
+    <div class="container" style="max-width: 780px;">
+      <div class="section-header fade-up text-center">
+        <span class="section-label">Instant Quote Calculator</span>
+        <h2 class="section-title">Get a Customised Insurance &amp; Investment Quote</h2>
+        <p class="section-subtitle">Select your service below to enter key parameters (like Age for Health, or Vehicle Number for Motor Insurance) and receive tailored premium comparisons.</p>
+      </div>
+
+      <div class="quote-wizard-card fade-up">
+        <!-- Service Type Tabs -->
+        <div class="quote-category-grid" role="tablist">
+          <button type="button" class="quote-cat-btn active" data-cat="health" onclick="switchQuoteTab('health')">
+            <span class="cat-icon">🏥</span>
+            <span class="cat-title">Health Insurance</span>
+            <span class="cat-sub">Age &amp; Family</span>
+          </button>
+          <button type="button" class="quote-cat-btn" data-cat="vehicle" onclick="switchQuoteTab('vehicle')">
+            <span class="cat-icon">🚗</span>
+            <span class="cat-title">Vehicle Insurance</span>
+            <span class="cat-sub">Registration No.</span>
+          </button>
+          <button type="button" class="quote-cat-btn" data-cat="life" onclick="switchQuoteTab('life')">
+            <span class="cat-icon">🛡️</span>
+            <span class="cat-title">Term / Life</span>
+            <span class="cat-sub">Age &amp; Cover</span>
+          </button>
+          <button type="button" class="quote-cat-btn" data-cat="mf" onclick="switchQuoteTab('mf')">
+            <span class="cat-icon">📈</span>
+            <span class="cat-title">Mutual Funds</span>
+            <span class="cat-sub">SIP / Lumpsum</span>
+          </button>
+        </div>
+
+        <!-- Form Wrapper -->
+        <div id="quote-form-wrapper">
+          <form id="dynamic-quote-form" onsubmit="handleWizardSubmit(event)">
+            <input type="hidden" id="selected-service-type" value="Health Insurance">
+
+            <!-- Common Contact Row -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lead-name">Full Name *</label>
+                <input type="text" id="lead-name" placeholder="e.g. Ramesh Kumar" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="lead-mobile">Mobile Number *</label>
+                <input type="tel" id="lead-mobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required autocomplete="tel">
+              </div>
+            </div>
+
+            <!-- Dynamic Panel: Health Insurance -->
+            <div class="quote-field-panel active" id="panel-health">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="health-age">Age of Oldest Member *</label>
+                  <input type="number" id="health-age" min="18" max="99" placeholder="e.g. 35">
+                </div>
+                <div class="form-group">
+                  <label for="health-members">Who are you insuring? *</label>
+                  <select id="health-members">
+                    <option value="Self Only">Self Only</option>
+                    <option value="Self & Spouse" selected>Self &amp; Spouse</option>
+                    <option value="Family (Self, Spouse & Children)">Family (Self, Spouse &amp; Kids)</option>
+                    <option value="Parents / Senior Citizens">Parents / Senior Citizens</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="health-city">City / Pincode</label>
+                  <input type="text" id="health-city" placeholder="e.g. Hyderabad / 500001">
+                </div>
+                <div class="form-group">
+                  <label for="health-cover">Desired Coverage Amount *</label>
+                  <select id="health-cover">
+                    <option value="₹5 Lakhs">₹5 Lakhs</option>
+                    <option value="₹10 Lakhs" selected>₹10 Lakhs (Recommended)</option>
+                    <option value="₹25 Lakhs">₹25 Lakhs</option>
+                    <option value="₹50 Lakhs - ₹1 Crore">₹50 Lakhs - ₹1 Crore Super Top-Up</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Panel: Vehicle / Motor Insurance -->
+            <div class="quote-field-panel" id="panel-vehicle">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="vehicle-number">Vehicle Registration Number *</label>
+                  <input type="text" id="vehicle-number" placeholder="e.g. AP 09 CA 1234 / TS 08 AB 5678" style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                  <label for="vehicle-type">Vehicle Type *</label>
+                  <select id="vehicle-type">
+                    <option value="Car / 4-Wheeler" selected>Car / 4-Wheeler</option>
+                    <option value="Two Wheeler / Bike">Two Wheeler / Bike</option>
+                    <option value="Commercial Vehicle / Taxi">Commercial Vehicle / Taxi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="vehicle-status">Current Policy Status *</label>
+                  <select id="vehicle-status">
+                    <option value="Expiring in next 30 days" selected>Expiring in next 30 days</option>
+                    <option value="Already expired">Already expired</option>
+                    <option value="Brand new vehicle">Brand new vehicle purchase</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vehicle-ncb">Previous Claims in Last Year?</label>
+                  <select id="vehicle-ncb">
+                    <option value="No Claim (Eligible for NCB discount)" selected>No Claims (Keep NCB Bonus)</option>
+                    <option value="Claim made in previous year">Claim made in previous year</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Panel: Life / Term Insurance -->
+            <div class="quote-field-panel" id="panel-life">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="life-age">Your Age *</label>
+                  <input type="number" id="life-age" min="18" max="70" placeholder="e.g. 30">
+                </div>
+                <div class="form-group">
+                  <label for="life-income">Annual Income Bracket *</label>
+                  <select id="life-income">
+                    <option value="₹3 - ₹5 Lakhs">₹3 - ₹5 Lakhs</option>
+                    <option value="₹5 - ₹10 Lakhs" selected>₹5 - ₹10 Lakhs</option>
+                    <option value="₹10 - ₹25 Lakhs">₹10 - ₹25 Lakhs</option>
+                    <option value="₹25 Lakhs+">₹25 Lakhs+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="life-tobacco">Do you smoke or chew tobacco? *</label>
+                  <select id="life-tobacco">
+                    <option value="No (Non-Smoker)" selected>No (Non-Smoker — Lower Premium)</option>
+                    <option value="Yes (Smoker/Tobacco)">Yes (Tobacco / Smoker)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="life-cover">Target Life Cover *</label>
+                  <select id="life-cover">
+                    <option value="₹50 Lakhs">₹50 Lakhs</option>
+                    <option value="₹1 Crore" selected>₹1 Crore</option>
+                    <option value="₹2 Crores">₹2 Crores</option>
+                    <option value="₹5 Crores+">₹5 Crores+</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Panel: Mutual Funds & SIP -->
+            <div class="quote-field-panel" id="panel-mf">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mf-amount">Target Monthly Investment *</label>
+                  <select id="mf-amount">
+                    <option value="₹1,000 / month">₹1,000 / month</option>
+                    <option value="₹3,000 / month">₹3,000 / month</option>
+                    <option value="₹5,000 / month" selected>₹5,000 / month</option>
+                    <option value="₹10,000 / month">₹10,000 / month</option>
+                    <option value="₹25,000+ / month">₹25,000+ / month</option>
+                    <option value="One-Time Lumpsum">One-Time Lumpsum Investment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mf-horizon">Investment Duration / Horizon *</label>
+                  <select id="mf-horizon">
+                    <option value="1 - 3 Years (Short Term)">1 - 3 Years (Short Term)</option>
+                    <option value="3 - 5 Years (Medium Term)" selected>3 - 5 Years (Medium Term)</option>
+                    <option value="5 - 10 Years (Wealth Creation)">5 - 10 Years (Wealth Creation)</option>
+                    <option value="10+ Years (Retirement / Child Future)">10+ Years (Retirement / Education)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="mf-goal">Primary Goal</label>
+                <select id="mf-goal">
+                  <option value="Wealth Growth (Equity Compounding)" selected>Wealth Growth (Equity Compounding)</option>
+                  <option value="Tax Saving under 80C (ELSS Funds)">Tax Saving under 80C (ELSS Funds)</option>
+                  <option value="Emergency & Capital Preservation">Capital Preservation &amp; Stability</option>
+                  <option value="Retirement Corpus">Retirement Corpus Building</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary" id="btn-wizard-submit" style="width: 100%; justify-content: center; margin-top: 1.25rem;">
+              <span id="btn-submit-text">Request Tailored Quote →</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Box -->
+        <div id="quote-success-box" class="quote-success-box" style="display: none;">
+          <div class="quote-success-icon">✓</div>
+          <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 0.5rem;">Quote Request Received!</h3>
+          <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto;">Thank you! Your information has been securely recorded. Our certified advisor <strong>Thirupathi Naidu R.</strong> will review the lowest premium quotes and connect with you shortly.</p>
+          
+          <div class="quote-details-summary" id="submitted-summary"></div>
+
+          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-primary" id="btn-instant-wa" onclick="openWhatsAppWithCurrentLead()">
+              💬 Connect on WhatsApp Immediately
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetWizardForm()">
+              Request Another Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. FAQ ACCORDION SECTION ========== -->
+  <section class="section section-dark" id="insurance-faq">
+    <div class="container" style="max-width: 800px;">
+      <div class="section-header fade-up">
+        <span class="section-label">Questions & Answers</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Get quick answers to basic queries regarding coverage eligibility, claims, and choosing policy options.</p>
+      </div>
+      
+      <div class="stagger-children" id="accordion-group">
+        <!-- FAQ 1 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>What is the difference between term insurance and life insurance?</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>Term insurance is a pure protection plan that offers high sum coverage limits for a defined policy length (e.g., 20 or 30 years). If the insured person passes away within this duration, the sum assured is paid to nominees. It has no maturity benefit. Traditional life insurance (like endowment or money-back policies) combines protection with savings, paying out a maturity value if you survive the tenure, but charging much higher premiums for the same level of cover.</p>
+          </div>
+        </div>
+        <!-- FAQ 2 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>How is my health insurance premium calculated?</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>Health insurance premiums depend on factors such as: your age (older age groups incur higher medical risks), sum assured range, coverage type (individual vs. family floater), medical history (pre-existing conditions), and the city you live in (medical treatment costs vary by zone). Insurers adjust tables annually, so buying health cover at a young, healthy age locks in lower baseline rates.</p>
+          </div>
+        </div>
+        <!-- FAQ 3 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>What is critical illness cover, and do I need it?</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>Critical illness cover is a policy that pays a lump-sum payout immediately upon medical diagnosis of defined life-threatening illnesses (such as cancer, cardiac arrest, kidney failure, or paralysis). Unlike standard health insurance which reimburses actual hospitalisation bills, critical illness cash can be used for out-of-hospital recovery costs, mortgage support, or replacing lost income during recuperation.</p>
+          </div>
+        </div>
+        <!-- FAQ 4 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>Who can be covered under a family floater health plan?</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>A typical family floater health plan covers you, your legally wedded spouse, and dependent children (usually up to age 25). Many plans also allow adding dependent biological or legal parents and parents-in-law. All members share a common, single sum coverage limit, which makes it highly cost-effective compared to buying separate plans for each family member.</p>
+          </div>
+        </div>
+        <!-- FAQ 5 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>Is there a waiting period for senior citizen health plans?</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>Yes. Health insurance policies for senior citizens typically have a waiting period of 1 to 3 years for pre-existing medical conditions (like diabetes, hypertension, or joint issues) and specific treatments (like cataracts or joint replacements). However, some plans allow reducing this waiting duration by paying an additional copay or choosing specialized riders during subscription.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- nav.js injects navbar, footer, WhatsApp FAB -->
+  <script src="leads.js"></script>
+  <script src="nav.js"></script>
+
+  <!-- Form & Accordion scripts -->
+  <script>
+    let currentCategory = 'health';
+    let lastLeadPayload = null;
+
+    const categoryNames = {
+      health: 'Health Insurance',
+      vehicle: 'Vehicle Insurance',
+      life: 'Term / Life Insurance',
+      mf: 'Mutual Funds & SIP'
+    };
+
+    function switchQuoteTab(catKey) {
+      currentCategory = catKey;
+      const serviceInput = document.getElementById('selected-service-type');
+      if (serviceInput) serviceInput.value = categoryNames[catKey] || 'Insurance';
+
+      // Update Tab Buttons
+      document.querySelectorAll('.quote-cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === catKey);
+      });
+
+      // Update Panels
+      document.querySelectorAll('.quote-field-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const activePanel = document.getElementById('panel-' + catKey);
+      if (activePanel) activePanel.classList.add('active');
+    }
+
+    function selectService(serviceName) {
+      if (!serviceName) return;
+      const s = serviceName.toLowerCase();
+      if (s.includes('health') || s.includes('senior') || s.includes('family') || s.includes('critical')) {
+        switchQuoteTab('health');
+      } else if (s.includes('vehicle') || s.includes('motor') || s.includes('car')) {
+        switchQuoteTab('vehicle');
+      } else if (s.includes('term') || s.includes('life')) {
+        switchQuoteTab('life');
+      }
+    }
+
+    async function handleWizardSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name = document.getElementById('lead-name').value.trim();
+      const mobile = document.getElementById('lead-mobile').value.trim();
+      const service = categoryNames[currentCategory] || 'Insurance';
+
+      let detailsText = '';
+      let summaryHtml = `<strong>Service:</strong> ${service}<br><strong>Contact:</strong> ${name} (${mobile})<br>`;
+
+      if (currentCategory === 'health') {
+        const age = document.getElementById('health-age').value.trim() || 'Not specified';
+        const members = document.getElementById('health-members').value;
+        const city = document.getElementById('health-city').value.trim();
+        const cover = document.getElementById('health-cover').value;
+        detailsText = `Age of Oldest Member: ${age} | Members: ${members} | Coverage: ${cover}${city ? ' | City: ' + city : ''}`;
+        summaryHtml += `<strong>Age of Oldest Member:</strong> ${age} yrs<br><strong>Insuring:</strong> ${members}<br><strong>Desired Cover:</strong> ${cover}`;
+        if (city) summaryHtml += `<br><strong>City:</strong> ${city}`;
+      } else if (currentCategory === 'vehicle') {
+        const vehNum = document.getElementById('vehicle-number').value.trim().toUpperCase() || 'Not provided';
+        const vehType = document.getElementById('vehicle-type').value;
+        const status = document.getElementById('vehicle-status').value;
+        const ncb = document.getElementById('vehicle-ncb').value;
+        detailsText = `Vehicle Reg No: ${vehNum} | Type: ${vehType} | Status: ${status} | NCB: ${ncb}`;
+        summaryHtml += `<strong>Vehicle Number:</strong> <span style="font-family: monospace; font-weight: 700; color: var(--sapphire);">${vehNum}</span><br><strong>Vehicle Type:</strong> ${vehType}<br><strong>Status:</strong> ${status}`;
+      } else if (currentCategory === 'life') {
+        const age = document.getElementById('life-age').value.trim() || 'Not specified';
+        const income = document.getElementById('life-income').value;
+        const tobacco = document.getElementById('life-tobacco').value;
+        const cover = document.getElementById('life-cover').value;
+        detailsText = `Age: ${age} | Income: ${income} | Tobacco: ${tobacco} | Target Cover: ${cover}`;
+        summaryHtml += `<strong>Age:</strong> ${age} yrs<br><strong>Income Bracket:</strong> ${income}<br><strong>Target Cover:</strong> ${cover}`;
+      } else if (currentCategory === 'mf') {
+        const amount = document.getElementById('mf-amount').value;
+        const horizon = document.getElementById('mf-horizon').value;
+        const goal = document.getElementById('mf-goal').value;
+        detailsText = `Monthly Budget: ${amount} | Horizon: ${horizon} | Goal: ${goal}`;
+        summaryHtml += `<strong>Investment Budget:</strong> ${amount}<br><strong>Horizon:</strong> ${horizon}<br><strong>Goal:</strong> ${goal}`;
+      }
+
+      // Prepare lead payload
+      lastLeadPayload = {
+        Name: name,
+        Mobile: mobile,
+        Service: service,
+        Details: detailsText,
+        City: (currentCategory === 'health' ? document.getElementById('health-city').value.trim() : ''),
+        Page: 'Insurance — Dynamic Wizard'
+      };
+
+      // Button loading state
+      const submitBtn = document.getElementById('btn-wizard-submit');
+      const submitText = document.getElementById('btn-submit-text');
+      submitBtn.disabled = true;
+      submitText.textContent = 'Submitting your request...';
+
+      // Submit to Google Sheets / localStorage backend
+      try {
+        await submitLead(lastLeadPayload);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Request Tailored Quote →';
+      }
+
+      // Display success view
+      document.getElementById('submitted-summary').innerHTML = summaryHtml;
+      document.getElementById('quote-form-wrapper').style.display = 'none';
+      document.getElementById('quote-success-box').style.display = 'block';
+    }
+
+    function openWhatsAppWithCurrentLead() {
+      if (lastLeadPayload) {
+        openWhatsAppLead(lastLeadPayload);
+      }
+    }
+
+    function resetWizardForm() {
+      document.getElementById('dynamic-quote-form').reset();
+      document.getElementById('quote-success-box').style.display = 'none';
+      document.getElementById('quote-form-wrapper').style.display = 'block';
+      switchQuoteTab('health');
+    }
+
+    // Accordion Toggle
+    function toggleAccordion(header) {
+      const currentItem = header.parentElement;
+      const group = document.getElementById('accordion-group');
+      const items = group.getElementsByClassName('accordion-item');
+      for (let item of items) {
+        if (item !== currentItem) item.classList.remove('active');
+      }
+      currentItem.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
